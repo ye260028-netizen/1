@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fdf3ef">
+<title>叶将剑 &amp; 钟素婷 · 订婚邀请函 | Undangan Pertunangan</title>
+<style>
+  :root{
+    --deep:#b25b5b;
+    --deep-dark:#8e4545;
+    --gold:#c9a227;
+    --text:#4a3c3c;
+    --muted:#a08e88;
+    --bg:#fdf8f5;
+    --card:#ffffff;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.75;
+    overflow:hidden;
+  }
+
+  /* ==================== 翻页书本 ==================== */
+  .book{
+    position:fixed;inset:0;
+    perspective:2200px;
+    background:radial-gradient(circle at 50% 10%,#ffffff 0%,#fdf3ef 48%,#f3dcd5 100%);
+  }
+
+  .page{
+    position:absolute;inset:0;
+    padding:54px 24px 120px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    background:linear-gradient(165deg,#fffaf7 0%,#fdf2ed 55%,#f8e8e1 100%);
+    transform-origin:left center;
+    transition:transform .85s cubic-bezier(.4,0,.2,1);
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    pointer-events:none;
+    will-change:transform;
+  }
+  .page::-webkit-scrollbar{width:0;}
+  .page.active{pointer-events:auto;}
+  .page.turning-next{transform:rotateY(-180deg);}
+  .page.hidden{display:none;}
+
+  /* 封面 */
+  .page.cover-page{
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:24px;
+    background:radial-gradient(circle at 50% 15%,#ffffff 0%,#fdf3ef 45%,#f3dcd5 100%);
+  }
+  .cover-inner{
+    position:relative;width:100%;max-width:360px;
+    padding:50px 26px 44px;
+    background:rgba(255,255,255,.72);
+    border:1px solid rgba(178,91,91,.22);
+    border-radius:8px;
+    box-shadow:0 20px 50px rgba(178,91,91,.16);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .cover-inner::after{
+    content:"";position:absolute;inset:9px;border-radius:4px;
+    border:1px solid rgba(201,162,39,.35);pointer-events:none;
+  }
+  .eyebrow{
+    font-size:10px;letter-spacing:.42em;color:var(--gold);
+    text-transform:uppercase;margin-bottom:22px;
+  }
+  .names{
+    font-family:"Songti SC","STSong",Georgia,serif;
+    font-size:30px;letter-spacing:2px;line-height:1.55;
+    color:var(--deep);font-weight:400;
+  }
+  .names .amp{font-family:Georgia,serif;font-size:20px;color:var(--gold);margin:0 4px;vertical-align:2px;}
+  .name-pinyin{
+    font-size:12px;letter-spacing:.16em;color:var(--muted);
+    margin-top:8px;font-style:italic;
+  }
+  .cover-date{margin-top:18px;font-size:12.5px;letter-spacing:.18em;color:var(--muted);}
+  .cover-date-id{font-size:11.5px;color:#b09a94;font-style:italic;margin-top:4px;}
+
+  .open-btn{
+    margin-top:36px;padding:13px 38px;
+    font-size:14px;letter-spacing:.12em;font-family:inherit;
+    color:#fff;border:none;border-radius:999px;cursor:pointer;
+    background:linear-gradient(135deg,#c96f6f,#a94c4c);
+    box-shadow:0 10px 24px rgba(178,91,91,.35);
+    animation:breathe 2.4s ease-in-out infinite;
+    transition:transform .15s;
+  }
+  .open-btn span{display:block;font-size:10px;letter-spacing:.08em;font-style:italic;opacity:.9;margin-top:2px;}
+  .open-btn:active{transform:scale(.97);}
+  @keyframes breathe{
+    0%,100%{box-shadow:0 10px 24px rgba(178,91,91,.32);}
+    50%{box-shadow:0 12px 34px rgba(178,91,91,.55);}
+  }
+
+  /* ==================== 内容通用 ==================== */
+  .section-title{
+    font-family:"Songti SC","STSong",Georgia,serif;
+    font-size:20px;font-weight:400;letter-spacing:.16em;
+    color:var(--deep);text-align:center;
+  }
+  .id-title{
+    display:block;font-family:Georgia,serif;
+    font-size:12px;color:var(--muted);letter-spacing:.08em;
+    font-style:italic;margin-top:6px;font-weight:400;
+  }
+  .divider{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    color:var(--gold);font-size:11px;margin:18px 0 24px;
+  }
+  .divider::before,.divider::after{
+    content:"";width:44px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .hero-text{
+    font-size:14.5px;color:#7d6a66;line-height:2;
+    letter-spacing:.05em;text-align:center;margin:10px 0;
+  }
+  .hero-text.id{font-size:13px;color:#9a827c;font-style:italic;line-height:1.9;}
+
+  /* 倒计时 */
+  .countdown{display:flex;justify-content:center;gap:8px;margin:22px 0 10px;}
+  .cd-item{
+    flex:1;max-width:74px;padding:12px 0 8px;border-radius:12px;
+    background:#fff;text-align:center;
+    box-shadow:0 8px 22px rgba(178,91,91,.12);
+  }
+  .cd-num{
+    font-family:Georgia,serif;font-size:23px;font-weight:700;
+    color:var(--deep);line-height:1.1;font-variant-numeric:tabular-nums;
+  }
+  .cd-label{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.05em;}
+
+  /* 信息卡片 */
+  .info-card{
+    background:#fff;border-radius:18px;padding:4px 20px;
+    box-shadow:0 12px 32px rgba(178,91,91,.10);margin-top:8px;
+  }
+  .info-row{display:flex;gap:12px;padding:15px 0;}
+  .info-row + .info-row{border-top:1px dashed #f2e0da;}
+  .info-icon{font-size:16px;line-height:1.6;flex:0 0 auto;}
+  .info-label{font-size:11px;color:var(--muted);letter-spacing:.12em;}
+  .info-value{font-size:14.5px;color:var(--text);line-height:1.7;}
+  .info-value .id{display:block;font-size:12.5px;color:#9a827c;font-style:italic;}
+  .info-value.small{font-size:12.5px;color:var(--muted);}
+
+  .map-btn{
+    display:block;width:fit-content;margin:20px auto 0;
+    padding:11px 30px;border-radius:999px;
+    font-size:13px;letter-spacing:.06em;text-decoration:none;
+    color:var(--deep);background:#fff;
+    border:1px solid rgba(178,91,91,.4);
+    box-shadow:0 6px 16px rgba(178,91,91,.10);
+  }
+  .map-btn span{font-style:italic;font-size:11px;color:var(--muted);margin-left:6px;}
+
+  /* 照片墙：2 张纵向大图 */
+  .gallery{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+  .photo{
+    position:relative;overflow:hidden;border-radius:14px;
+    aspect-ratio:4/3;
+    background:linear-gradient(135deg,#f8e2e2,#eec3c3);
+    box-shadow:0 8px 20px rgba(178,91,91,.12);
+  }
+  .photo img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    position:relative;z-index:1;
+  }
+  .photo::after{
+    content:"照片 / Foto";position:absolute;inset:0;z-index:0;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(178,91,91,.5);font-size:11px;letter-spacing:.12em;
+    pointer-events:none;
+  }
+
+  /* 结尾 */
+  .ending{text-align:center;padding-top:70px;}
+  .ending-text{font-size:14px;color:#7d6a66;letter-spacing:.1em;margin:10px 0;}
+  .ending-text.id{font-size:12.5px;color:#9a827c;font-style:italic;}
+  .ending-names{
+    font-family:"Songti SC","STSong",Georgia,serif;
+    font-size:21px;color:var(--deep);letter-spacing:.12em;margin-top:18px;
+  }
+  .ending-names .amp{color:var(--gold);font-family:Georgia,serif;font-size:16px;margin:0 4px;}
+  .ending-names-id{font-size:11px;color:var(--muted);letter-spacing:.16em;margin-top:6px;}
+
+  /* ==================== 导航 & 音乐 ==================== */
+  .nav{
+    position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);z-index:200;
+    display:flex;align-items:center;gap:14px;
+    padding:8px 14px;
+    background:rgba(255,255,255,.88);
+    border:1px solid rgba(178,91,91,.18);
+    border-radius:999px;
+    box-shadow:0 10px 30px rgba(178,91,91,.18);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    opacity:0;pointer-events:none;
+    transition:opacity .4s ease;
+  }
+  body.started .nav{opacity:1;pointer-events:auto;}
+  .nav button{
+    width:34px;height:34px;border-radius:50%;border:none;
+    background:#fff;color:var(--deep);font-size:20px;line-height:1;
+    cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+  .nav button:disabled{opacity:.3;cursor:default;}
+  .page-indicator{
+    font-size:12px;color:var(--muted);letter-spacing:.1em;
+    min-width:44px;text-align:center;
+  }
+
+  .music-btn{
+    position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));
+    z-index:210;width:42px;height:42px;border-radius:50%;border:none;
+    display:none;align-items:center;justify-content:center;
+    font-size:17px;color:#fff;cursor:pointer;
+    background:rgba(178,91,91,.92);
+    box-shadow:0 8px 20px rgba(178,91,91,.38);
+  }
+  .music-btn.show{display:flex;}
+  .music-btn.playing::after{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:1px solid rgba(178,91,91,.5);
+    animation:pulse 1.8s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(.85);opacity:.9;}
+    100%{transform:scale(1.25);opacity:0;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==================== 翻页书本 ==================== -->
+  <div class="book" id="book">
+
+    <!-- 第 1 页：封面 -->
+    <section class="page cover-page active" data-index="0">
+      <div class="cover-inner">
+        <p class="eyebrow">Engagement Invitation</p>
+        <h1 class="names">叶将剑 <span class="amp">&amp;</span> 钟素婷</h1>
+        <p class="name-pinyin">Ye Jiangjian &amp; SU THIENG</p>
+        <p class="cover-date">2027年正月初六 · 2027.02.11</p>
+        <p class="cover-date-id">6 Imlek 2027 · 11 Februari 2027</p>
+        <button class="open-btn" id="openBtn">开启请柬 <span>Buka Undangan</span></button>
+      </div>
+    </section>
+
+    <!-- 第 2 页：邀请 -->
+    <section class="page" data-index="1">
+      <h2 class="section-title">诚挚邀请 <span class="id-title">Undangan Pertunangan</span></h2>
+      <div class="divider">❤</div>
+      <p class="hero-text">谨定于 2027 年 2 月 11 日（农历正月初六），诚挚邀请您见证我们的订婚时刻。</p>
+      <p class="hero-text id">Dengan penuh sukacita, kami mengundang Anda untuk menyaksikan momen pertunangan kami pada Kamis, 11 Februari 2027 (Imlek tanggal 6 bulan ke-1).</p>
+
+      <div class="countdown">
+        <div class="cd-item"><div class="cd-num" id="cd-d">00</div><div class="cd-label">天 / hari</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-h">00</div><div class="cd-label">时 / jam</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-m">00</div><div class="cd-label">分 / menit</div></div>
+        <div class="cd-item"><div class="cd-num" id="cd-s">00</div><div class="cd-label">秒 / detik</div></div>
+      </div>
+
+      <div class="divider">✦</div>
+      <p class="hero-text">准新郎：叶将剑　准新娘：钟素婷（SU THIENG）</p>
+      <p class="hero-text id">Calon Mempelai Pria: Ye Jiangjian · Calon Mempelai Wanita: SU THIENG</p>
+    </section>
+
+    <!-- 第 3 页：订婚信息 -->
+    <section class="page" data-index="2">
+      <h2 class="section-title">订婚信息 <span class="id-title">Informasi Pertunangan</span></h2>
+      <div class="divider">✦</div>
+
+      <div class="info-card">
+        <div class="info-row">
+          <div class="info-icon">📅</div>
+          <div>
+            <div class="info-label">日期 / Tanggal</div>
+            <div class="info-value">2027年2月11日（星期四）<span class="id">Kamis, 11 Februari 2027</span></div>
+            <div class="info-value small">农历正月初六<span class="id">Imlek: hari ke-6 bulan ke-1</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">🕰</div>
+          <div>
+            <div class="info-label">时间 / Waktu</div>
+            <div class="info-value">11:58 恭候光临 · 12:18 仪式开始<span class="id">11.58 Menanti kedatangan · 12.18 Upacara dimulai</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">地点 / Tempat</div>
+            <div class="info-value">山口洋市百丽宫酒店（Hotel Paragon Singkawang）<span class="id">Hotel Paragon Singkawang</span></div>
+            <div class="info-value small">三楼宴会厅<span class="id">Aula Perjamuan Lantai 3</span></div>
+            <div class="info-value small">印度尼西亚 西加里曼丹省 山口洋市<span class="id">Singkawang, Kalimantan Barat, Indonesia</span></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div>
+            <div class="info-label">联系 / Kontak</div>
+            <div class="info-value">叶将剑 0813-1414-9091<span class="id">Ye Jiangjian 081314149091</span></div>
+            <div class="info-value">钟素婷（SU THIENG）0899-1337-428<span class="id">SU THIENG 08991337428</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="map-btn" href="https://maps.google.com/?q=Hotel+Paragon+Singkawang" target="_blank" rel="noopener">🗺 在地图中查看 <span>Lihat di peta</span></a>
+    </section>
+
+    <!-- 第 4 页：照片墙（2 张） -->
+    <section class="page" data-index="3">
+      <h2 class="section-title">我们的故事 <span class="id-title">Kisah Kami</span></h2>
+      <div class="divider">✦</div>
+      <div class="gallery">
+        <div class="photo"><img src="images/1.jpg" alt="" onerror="this.style.display='none'"></div>
+        <div class="photo"><img src="images/2.jpg" alt="" onerror="this.style.display='none'"></div>
+      </div>
+    </section>
+
+    <!-- 第 5 页：结尾 -->
+    <section class="page" data-index="4">
+      <div class="ending">
+        <div class="divider">❤</div>
+        <p class="ending-text">期待与您相聚，共赴这场欢喜</p>
+        <p class="ending-text id">Kami menantikan kehadiran Anda untuk berbagi kebahagiaan ini.</p>
+        <p class="ending-names">叶将剑 <span class="amp">&amp;</span> 钟素婷</p>
+        <p class="ending-names-id">Ye Jiangjian &amp; SU THIENG</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 翻页导航 -->
+  <div class="nav">
+    <button id="prevBtn" aria-label="上一页 / Sebelumnya">‹</button>
+    <span class="page-indicator" id="pageIndicator">1 / 5</span>
+    <button id="nextBtn" aria-label="下一页 / Berikutnya">›</button>
+  </div>
+
+  <!-- 音乐按钮 -->
+  <button class="music-btn" id="musicBtn" aria-label="背景音乐 / Musik latar">♪</button>
+  <!-- 请将《因为爱情》音频文件命名为 yinwei-aiqing.mp3 放入 music 文件夹 -->
+  <audio id="bgm" loop preload="none" src="music/yinwei-aiqing.mp3"></audio>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ==================== 翻页逻辑 ==================== */
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.page'));
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var pageIndicator = document.getElementById('pageIndicator');
+  var current = 0;
+  var animating = false;
+  var TURN_MS = 850;
+
+  pages.forEach(function (p, i) {
+    p.style.zIndex = pages.length - i;
+    p.classList.toggle('active', i === 0);
+  });
+
+  function updateNav() {
+    pageIndicator.textContent = (current + 1) + ' / ' + pages.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === pages.length - 1;
+  }
+  updateNav();
+
+  function nextPage() {
+    if (animating || current >= pages.length - 1) return;
+    animating = true;
+    var cur = pages[current];
+    cur.classList.remove('active');
+    cur.classList.add('turning-next');
+
+    setTimeout(function () {
+      cur.classList.add('hidden');
+      current++;
+      pages[current].classList.add('active');
+      updateNav();
+      animating = false;
+    }, TURN_MS);
+  }
+
+  function prevPage() {
+    if (animating || current <= 0) return;
+    animating = true;
+    var target = pages[current - 1];
+
+    target.classList.remove('hidden');
+    target.style.zIndex = 999;
+    target.classList.remove('active');
+
+    void target.offsetWidth;
+    requestAnimationFrame(function () {
+      target.classList.remove('turning-next');
+    });
+
+    setTimeout(function () {
+      target.style.zIndex = pages.length - (current - 1);
+      target.classList.add('active');
+      pages[current].classList.remove('active');
+      current--;
+      updateNav();
+      animating = false;
+    }, TURN_MS);
+  }
+
+  prevBtn.addEventListener('click', prevPage);
+  nextBtn.addEventListener('click', nextPage);
+
+  /* ==================== 封面开启 ==================== */
+  var openBtn = document.getElementById('openBtn');
+  var musicBtn = document.getElementById('musicBtn');
+  var bgm = document.getElementById('bgm');
+  var playing = false;
+
+  function playMusic() {
+    if (!bgm.getAttribute('src')) return;
+    var p = bgm.play();
+    if (p && p.then) {
+      p.then(function () {
+        playing = true;
+        musicBtn.classList.add('playing');
+      }).catch(function () {});
+    }
+  }
+
+  openBtn.addEventListener('click', function () {
+    document.body.classList.add('started');
+    musicBtn.classList.add('show');
+    playMusic();
+    nextPage();
+  });
+
+  musicBtn.addEventListener('click', function () {
+    if (playing) {
+      bgm.pause();
+      playing = false;
+      musicBtn.classList.remove('playing');
+    } else {
+      playMusic();
+    }
+  });
+
+  /* ==================== 倒计时 ==================== */
+  var TARGET = new Date('2027-02-11T11:58:00+08:00').getTime();
+  var elD = document.getElementById('cd-d');
+  var elH = document.getElementById('cd-h');
+  var elM = document.getElementById('cd-m');
+  var elS = document.getElementById('cd-s');
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function tick() {
+    var diff = TARGET - Date.now();
+    if (diff < 0) diff = 0;
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff % 86400000 / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    elD.textContent = pad(d);
+    elH.textContent = pad(h);
+    elM.textContent = pad(m);
+    elS.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+})();
+</script>
+</body>
+</html>
